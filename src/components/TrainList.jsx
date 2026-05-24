@@ -67,24 +67,28 @@ function TrainList() {
 
     return (
         <>
-            <form onSubmit={(e) => {
+            <form className="trains-filter" onSubmit={(e) => {
                 e.preventDefault()
                 filterTrains()
                 setIsFiltered(true)
             }}>
-                <input type="text" value={trainFrom} onChange={(e) => {setTrainFrom(e.target.value)}} name="train-from" id="train-from" placeholder="Звідки" />
-                <input type="text" value={trainTo} onChange={(e) => {setTrainTo(e.target.value)}} name="train-to" id="train-to" placeholder="Куди" />
-                <input type="date" value={trainDate} onChange={(e) => {setTrainDate(e.target.value)}} name="train-date" id="train-date" />
-                <button onClick={() => {
-                    setIsFiltered(false)
-                    setTrainFrom("")
-                    setTrainTo("")
-                    setTrainDate("")
-                    setFilteredList([])
-                    }} type="button">Очистити</button>
-                <button type="submit">Знайти</button>
+                <div className="filter-inputs">
+                    <input type="text" value={trainFrom} onChange={(e) => {setTrainFrom(e.target.value)}} name="train-from" id="train-from" placeholder="Звідки" />
+                    <input type="text" value={trainTo} onChange={(e) => {setTrainTo(e.target.value)}} name="train-to" id="train-to" placeholder="Куди" />
+                    <input type="date" value={trainDate} onChange={(e) => {setTrainDate(e.target.value)}} name="train-date" id="train-date" />
+                </div>
+                <div className="filter-buttons">
+                    <button onClick={() => {
+                        setIsFiltered(false)
+                        setTrainFrom("")
+                        setTrainTo("")
+                        setTrainDate("")
+                        setFilteredList([])
+                        }} type="button">Очистити</button>
+                    <button type="submit">Знайти</button>
+                </div>
             </form>
-            <div>{isError ? errorText : ( isFiltered ? listFiltered : list)}</div>
+            <div className="trains-list">{isError ? errorText : ( isFiltered ? listFiltered : list)}</div>
         </>
     )
 }

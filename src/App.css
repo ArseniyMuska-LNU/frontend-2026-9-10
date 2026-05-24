@@ -3,3 +3,118 @@
     padding: 0;
     box-sizing: border-box;
 }
+
+body {
+    font-family: "Arial", sans-serif;
+    background-color: #f5f7fb;
+    padding: 1.25rem;
+}
+
+button, input {
+    font: inherit;
+}
+
+h1 {
+    color: #0b2a75;
+    font-size: 2.5rem;
+}
+
+.trains-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    background-color: white;
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(182, 182, 182, 0.397);
+}
+
+.filter-inputs,
+.filter-buttons {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.filter-inputs input,
+.filter-buttons button {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 10px;
+}
+
+.filter-inputs input {
+    border: 1px solid #dcdcdc;
+}
+
+.filter-buttons button {
+    background-color: #0b2a75;
+    color: white;
+    cursor: pointer;
+    transition-property: background-color;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+}
+
+.filter-buttons button:hover {
+    background-color: #153a9c;
+}
+
+.trains-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.train-card {
+    padding: 1.25rem;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(182, 182, 182, 0.397);
+    transition-property: transform;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+}
+
+.train-card:hover {
+    transform: translateY(-0.3rem);
+}
+
+.train-number {
+    color: #0b2a75;
+}
+
+.train-datetime {
+    display: flex;
+    justify-content: space-between;
+    color: #555555;
+}
+
+.train-duration {
+    color: #0b2a75;
+    font-weight: 600;
+}
+
+@media screen and (max-width: 1024px) {
+    .filter-inputs {
+        flex-direction: column;
+    }
+    
+    .trains-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media screen and (max-width: 720px) {
+    .filter-buttons {
+        flex-direction: column;
+    }
+    
+    .trains-list {
+        grid-template-columns: 1fr;
+    }
+}
